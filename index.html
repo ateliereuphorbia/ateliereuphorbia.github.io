@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atelier Euphorbia</title>
-<meta name="claude:search" content="Website for Atelier Euphorbia, an art studio that became a company, with a page for each area: robotic arms, mobile games, ceramics, an art gallery, children's toys, video content and a small shop. A dark green night scene with a gothic arch, a glowing euphorbia plant with circuit roots and blackletter titles mixed with modern type. The home page covers the areas, how an idea becomes a thing and the studio's contradictions; each area page has its own illustration and a contact form.">
+<meta name="claude:search" content="Website for Atelier Euphorbia, an art studio that became a company, with a page for each area: robotic arms, mobile games, ceramics, an art gallery, children's toys and video content. A dark green night scene with a gothic arch, a glowing euphorbia plant with circuit roots and blackletter titles mixed with modern type. The home page covers the areas, how an idea becomes a thing and the studio's contradictions; each area page has its own illustration and a contact form.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -158,7 +158,7 @@ footer .mark{color:var(--ink)}
    <a href="#gallery">Art gallery</a>
    <a href="#toys">Toys</a>
    <a href="#video">Video</a>
-   <a class="cta" href="#shop">Shop</a>
+   <a class="cta" href="#contact">Contact</a>
   </div>
  </div>
 </nav>
@@ -174,7 +174,7 @@ footer .mark{color:var(--ink)}
    <p class="sub">A small studio from Germany that can dream almost anything, and then sits down and builds it.</p>
    <div class="btns">
     <a class="btn solid" href="#make">See what we make</a>
-    <a class="btn" href="#shop">Visit the shop</a>
+    <a class="btn" href="#contact">Get in touch</a>
    </div>
   </div>
   <div class="art">
@@ -260,7 +260,7 @@ footer .mark{color:var(--ink)}
 <section class="make band" id="make">
  <div class="wrap">
   <div class="intro">
-   <h2>Seven doors into the atelier</h2>
+   <h2>Six doors into the atelier</h2>
    <p>Everything starts as an artwork. Some ideas become machines, some become games, some become a bowl you drink from or a toy a child holds. The craft stays the same. Open a door to see the work.</p>
   </div>
   <div class="grid" id="cards"></div>
@@ -297,7 +297,7 @@ footer .mark{color:var(--ink)}
   <form id="f" novalidate>
    <label for="nm">Your name</label><input id="nm" name="nm" autocomplete="name">
    <label for="kind">What is it about?</label>
-   <select id="kind"><option>Robotic arms</option><option>Mobile games</option><option>Ceramics</option><option>Art gallery</option><option>Children’s toys</option><option>Video content</option><option>The shop</option><option>Something else</option></select>
+   <select id="kind"><option>Robotic arms</option><option>Mobile games</option><option>Ceramics</option><option>Art gallery</option><option>Children’s toys</option><option>Video content</option><option>Something else</option></select>
    <label for="txt">Your idea</label><textarea id="txt"></textarea>
    <button type="submit">Write it as an email</button>
    <p id="msg" role="status"></p>
@@ -325,7 +325,6 @@ const I={
  art:'<rect x="6" y="8" width="52" height="46" rx="3" fill="#e9c46a"/><rect x="12" y="14" width="40" height="34" fill="#0c2a20"/><path d="M12 48 26 30l8 10 6-6 12 14Z" fill="#cfe84a"/><circle cx="42" cy="22" r="4" fill="#ff6f91"/>',
  toy:'<rect x="10" y="30" width="44" height="22" fill="#e9c46a"/><path d="M10 30V18h8v6h8v-6h12v6h8v-6h8v12Z" fill="#cfe84a"/><rect x="27" y="38" width="10" height="14" rx="5" fill="#0c2a20"/>',
  vid:'<rect x="4" y="18" width="42" height="34" rx="5" fill="#cfe84a"/><path d="M46 28l14-8v30l-14-8Z" fill="#e9c46a"/><path d="M20 26v18l14-9Z" fill="#0c2a20"/><circle cx="14" cy="10" r="7" fill="#e9c46a"/><circle cx="32" cy="10" r="7" fill="#e9c46a"/>',
- shop:'<path d="M6 22 12 8h40l6 14Z" fill="#ff6f91"/><path d="M6 22h52v4a6 6 0 0 1-13 0 6 6 0 0 1-13 0 6 6 0 0 1-13 0 6 6 0 0 1-13 0Z" fill="#efe9d6"/><rect x="10" y="30" width="44" height="26" fill="#e9c46a"/><rect x="26" y="38" width="12" height="18" fill="#0c2a20"/>'
 };
 const sky=(a,b)=>`<defs><linearGradient id="g${a.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="480" height="380" fill="url(#g${a.slice(1)})"/>`;
 const flower=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#cfe84a" stroke="#8aa52a" stroke-width="1.5"><circle r="11"/><circle cx="-13" cy="-5" r="7"/><circle cx="13" cy="-5" r="7"/><circle r="3.5" fill="#e9c46a" stroke="none"/></g>`;
@@ -357,10 +356,7 @@ const scenes={
   '<ellipse cx="160" cy="304" rx="110" ry="10" fill="#000" opacity=".25"/><rect x="70" y="200" width="180" height="100" fill="#e9c46a"/><rect x="70" y="200" width="180" height="10" fill="#f4dc9c"/><path d="M60 200v-36h24v14h20v-14h24v14h20v-14h24v14h20v-14h24v36Z" fill="#cfe84a"/><rect x="100" y="120" width="44" height="80" fill="#ff6f91"/><path d="M92 120l30-40 30 40Z" fill="#1d6a64"/><rect x="190" y="140" width="40" height="60" fill="#1d6a64"/><path d="M184 140l26-34 26 34Z" fill="#ff6f91"/><path d="M140 300v-44a20 20 0 0 1 40 0v44Z" fill="#0c2a20"/>'+
   '<g transform="translate(330 170)"><ellipse cx="40" cy="134" rx="56" ry="8" fill="#000" opacity=".25"/><rect x="0" y="96" width="84" height="22" rx="6" fill="#ff6f91"/><circle cx="16" cy="122" r="12" fill="#0c2a20"/><circle cx="68" cy="122" r="12" fill="#0c2a20"/><circle cx="16" cy="122" r="4" fill="#e9c46a"/><circle cx="68" cy="122" r="4" fill="#e9c46a"/><path d="M18 96c2-20 12-28 12-42-10 2-18 0-20-8 8-18 22-38 42-38 18 0 28 18 28 42 0 20-8 30-8 46Z" fill="#efe9d6" stroke="#b9c4b3" stroke-width="2"/><circle cx="48" cy="26" r="4" fill="#0c2a20"/></g>',
  vid:()=>sky('#0b1733','#0c2a20')+'<path d="M90 380 200 140h80l110 240Z" fill="#cfe84a" opacity=".12"/><rect x="60" y="40" width="360" height="200" rx="14" fill="#071a14" stroke="#2b5c48" stroke-width="6"/><rect x="74" y="54" width="332" height="172" rx="6" fill="#1b5440"/><circle cx="330" cy="100" r="26" fill="#f2ead3"/><path d="M74 226V180l60-40 50 30 70-60 80 70 72-30v76Z" fill="#0f3b2c"/>'+flower(200,150,1)+'<path d="M200 160v60" stroke="#2f7a4f" stroke-width="6"/><circle cx="240" cy="140" r="34" fill="#000" opacity=".35"/><path d="M228 122v36l30-18Z" fill="#efe9d6"/><rect x="74" y="210" width="332" height="6" fill="#0c2a20"/><rect x="74" y="210" width="140" height="6" fill="#ff6f91"/>'+
-  '<g transform="translate(150 270)"><rect width="180" height="28" fill="#efe9d6"/><path d="M0 0h30l20 28H20ZM60 0h30l20 28H80ZM120 0h30l20 28h-30Z" fill="#0c2a20"/><rect y="28" width="180" height="70" fill="#0c2a20"/><path d="M14 52h100M14 72h70" stroke="#cfe84a" stroke-width="5"/></g>',
- shop:()=>sky('#1b5440','#0c2a20')+'<rect y="320" width="480" height="60" fill="#0a2219"/><rect x="50" y="130" width="380" height="190" fill="#c9a24e"/><rect x="50" y="130" width="380" height="16" fill="#000" opacity=".2"/>'+
-  [...Array(8)].map((_,i)=>`<path d="M${40+i*50} 60h50l0 70a25 25 0 0 1-50 0Z" fill="${i%2?'#efe9d6':'#ff6f91'}"/>`).join('')+'<rect x="30" y="50" width="420" height="14" rx="4" fill="#e9c46a"/><rect x="50" y="250" width="380" height="14" fill="#7a5038"/><rect x="40" y="244" width="400" height="10" fill="#a7843a"/>'+
-  '<path d="M90 244V214h32v30Z" fill="#1d6a64"/><path d="M84 214h44" stroke="#38a093" stroke-width="6"/><rect x="150" y="190" width="60" height="54" fill="#efe9d6" stroke="#e9c46a" stroke-width="5"/><path d="M155 238l16-22 12 12 10-8 12 18Z" fill="#1d6a64"/><path d="M240 244v-30h50v30Z" fill="#ff6f91"/><path d="M234 214l31-22 31 22Z" fill="#cfe84a"/><rect x="320" y="184" width="40" height="60" rx="6" fill="#cfe84a"/><rect x="325" y="192" width="30" height="40" fill="#0c2a20"/><path d="M325 192h10v10h-10zM345 192h10v10h-10zM335 202h10v10h-10zM325 212h10v10h-10zM345 212h10v10h-10zM335 222h10v10h-10z" fill="#efe9d6"/>'+flower(400,214,.9)+'<path d="M400 224v20" stroke="#2f7a4f" stroke-width="4"/><path d="M380 244l6-14h28l6 14Z" fill="#b5653c"/>'
+  '<g transform="translate(150 270)"><rect width="180" height="28" fill="#efe9d6"/><path d="M0 0h30l20 28H20ZM60 0h30l20 28H80ZM120 0h30l20 28h-30Z" fill="#0c2a20"/><rect y="28" width="180" height="70" fill="#0c2a20"/><path d="M14 52h100M14 72h70" stroke="#cfe84a" stroke-width="5"/></g>'
 };
 const areas=[
  {id:'robotic-arms',k:'arm',t:'Robotic arms',c:'#1d3d55',s:'Machines that move with care',st:'Active project',
@@ -380,11 +376,8 @@ const areas=[
   p:[['Building toys','Castles and towns to put together and rearrange.'],['Characters','Knights, animals and figures with their own personality.'],['Play sets','Worlds that connect with our games and stories.']]},
  {id:'video',k:'vid',t:'Video content',c:'#13284d',s:'Stories for the screen',st:'Ongoing',
   l:'We make films, animations and short videos: stories from the atelier, behind the scenes of how things are made, and pieces that are art in their own right.',
-  p:[['Short films','Animated and filmed stories.'],['Making-of','How robots, ceramics, games and toys come to life.'],['Music and visuals','Moving images with sound, made in the studio.']]},
- {id:'shop',k:'shop',t:'Shop',c:'#1b5440',s:'Take a piece of the atelier home',st:'Opening soon',
-  l:'A little shop for the things we make: ceramics, prints, toys and more. Prices and ordering open when the shop launches.',shop:true}
+  p:[['Short films','Animated and filmed stories.'],['Making-of','How robots, ceramics, games and toys come to life.'],['Music and visuals','Moving images with sound, made in the studio.']]}
 ];
-const items=[['cer','Glazed vessel','Ceramics'],['art','Limited print','Art gallery'],['toy','Toy castle set','Children’s toys'],['game','Chess Crowd','Mobile games']];
 document.getElementById('cards').innerHTML=areas.map(a=>`<a class="card" href="#${a.id}"><svg viewBox="0 0 64 64" aria-hidden="true">${I[a.k]}</svg><h3>${a.t}</h3><p>${a.s}</p><span class="go">Open →</span></a>`).join('');
 const page=document.getElementById('page'),home=document.getElementById('home');
 function view(){
@@ -392,10 +385,8 @@ function view(){
  document.querySelectorAll('#links a').forEach(l=>l.toggleAttribute('aria-current',l.getAttribute('href')==='#'+id));
  if(!a){home.hidden=false;page.hidden=true;if(id&&document.getElementById(id))document.getElementById(id).scrollIntoView();else if(id==='home'||!id)scrollTo(0,0);return}
  const i=areas.indexOf(a),nx=areas[(i+1)%areas.length];
- const body=a.shop
-  ?`<section class="pts band"><div class="wrap"><h2>In the shop window</h2><div class="grid">${items.map(([k,t,c])=>`<article class="item"><svg viewBox="0 0 480 380" aria-hidden="true">${scenes[k]()}</svg><div><b>${t}</b><span>${c}</span><em>Coming soon</em></div></article>`).join('')}</div><p class="small">These pieces show the kind of things the shop will carry.</p></div></section>`
-  :`<section class="pts band"><div class="wrap"><div class="grid">${a.p.map(([t,d])=>`<article class="card"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div></div></section>`;
- page.innerHTML=`<section class="phero band" style="--c2:${a.c}"><div class="wrap"><div><a class="crumb" href="#home">← Atelier Euphorbia</a><br><span class="state">${a.st}</span><h1>${a.t}</h1><p class="lede">${a.l}</p><div class="btns"><a class="btn solid" href="#contact">${a.shop?'Ask about the shop':'Ask about '+a.t.toLowerCase()}</a></div></div><svg viewBox="0 0 480 380" role="img" aria-label="Illustration of ${a.t.toLowerCase()}">${scenes[a.k]()}</svg></div></section>${body}<section class="next band"><div class="wrap"><h2>Next door: ${nx.t}</h2><a class="btn solid" href="#${nx.id}">Open ${nx.t.toLowerCase()} →</a></div></section>`;
+ const body=`<section class="pts band"><div class="wrap"><div class="grid">${a.p.map(([t,d])=>`<article class="card"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div></div></section>`;
+ page.innerHTML=`<section class="phero band" style="--c2:${a.c}"><div class="wrap"><div><a class="crumb" href="#home">← Atelier Euphorbia</a><br><span class="state">${a.st}</span><h1>${a.t}</h1><p class="lede">${a.l}</p><div class="btns"><a class="btn solid" href="#contact">Ask about ${a.t.toLowerCase()}</a></div></div><svg viewBox="0 0 480 380" role="img" aria-label="Illustration of ${a.t.toLowerCase()}">${scenes[a.k]()}</svg></div></section>${body}<section class="next band"><div class="wrap"><h2>Next door: ${nx.t}</h2><a class="btn solid" href="#${nx.id}">Open ${nx.t.toLowerCase()} →</a></div></section>`;
  home.hidden=true;page.hidden=false;scrollTo(0,0);
 }
 addEventListener('hashchange',view);view();
