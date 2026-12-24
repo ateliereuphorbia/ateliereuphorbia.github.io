@@ -79,8 +79,8 @@ else{wave.classList.add('wait');const io=new IntersectionObserver(es=>{if(es.som
 $('f').addEventListener('submit',e=>{
  e.preventDefault();
  const v=id=>$(id).value,sub=encodeURIComponent(v('kind')+(v('nm')?' from '+v('nm'):'')),bd=encodeURIComponent(v('txt'));
- location.href=`mailto:atelierphobia@gmail.com?subject=${sub}&body=${bd}`;
- $('msg').textContent='Your email app should open with this message. If it does not, write to atelierphobia@gmail.com.';
+ location.href=`mailto:ateliereuphorbia@gmail.com?subject=${sub}&body=${bd}`;
+ $('msg').textContent='Your email app should open with this message. If it does not, write to ateliereuphorbia@gmail.com.';
 });
 $('year').textContent=new Date().getFullYear();
 }
