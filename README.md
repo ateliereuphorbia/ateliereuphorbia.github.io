@@ -8,7 +8,7 @@ It is served by GitHub Pages from the `main` branch. There is no build step.
 - `site.css`: all styles. `site.js`: the area data, the line drawings and the view switching.
   When you change either file, raise the `?v=` number on its link in `index.html` so browsers fetch the new copy.
 - `404.html`: the "page not found" page.
-- `fonts.css` and `fonts/`: Cormorant Garamond and Inter, served from this site (SIL Open Font License 1.1).
+- `fonts.css` and `fonts/`: Cormorant Garamond and Inter, served from this site under the SIL Open Font License 1.1. Each font's licence text sits beside it in `fonts/OFL-*.txt` and must stay there.
 - `images/`: the link-preview image (`share.png`) and the home-screen icon.
 - `robots.txt` and `sitemap.xml`: for search engines. Add any new standalone page to `sitemap.xml`.
 - `.well-known/security.txt`: where to report a security problem.
