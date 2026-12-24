@@ -235,7 +235,7 @@ footer .mark{color:var(--ink)}
   <div>
    <h2>Contact</h2>
    <p class="sub" style="margin-top:16px">Collaborations, commissions, press, or a strange thought you want to see made real.</p>
-   <a class="mail" href="mailto:atelierphobia@gmail.com">atelierphobia@gmail.com</a>
+   <a class="mail" href="mailto:ateliereuphorbia@gmail.com">ateliereuphorbia@gmail.com</a>
   </div>
   <form id="f" novalidate>
    <label for="nm" style="margin-top:0">Your name</label><input id="nm" name="nm" autocomplete="name">
@@ -303,8 +303,8 @@ addEventListener('hashchange',view);view();
 document.getElementById('f').addEventListener('submit',e=>{
  e.preventDefault();
  const v=id=>document.getElementById(id).value,sub=encodeURIComponent(v('kind')+(v('nm')?' from '+v('nm'):'')),bd=encodeURIComponent(v('txt'));
- location.href=`mailto:atelierphobia@gmail.com?subject=${sub}&body=${bd}`;
- document.getElementById('msg').textContent='Your email app should open with this message. If it does not, write to atelierphobia@gmail.com.';
+ location.href=`mailto:ateliereuphorbia@gmail.com?subject=${sub}&body=${bd}`;
+ document.getElementById('msg').textContent='Your email app should open with this message. If it does not, write to ateliereuphorbia@gmail.com.';
 });
 }
 </script>
