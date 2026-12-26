@@ -30,9 +30,9 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:8px max(6vw,20px);max
 .logo{width:33px;height:44px;flex:none}
 /* logo colours: green plant on light, cream plant on dark */
 .lp{fill:light-dark(#2c5239,#efe3c8)}
-.lt{fill:light-dark(#e0a03a,#b9552f)}
+.lt{fill:light-dark(#e0a03a,#b97a26)}
 .ll{fill:light-dark(#f2c063,#e0a03a)}
-.lb{fill:light-dark(#b9552f,#d9703f)}
+.lb{fill:light-dark(#6fabc9,#8cc4de)}
 .ld{fill:#e0a03a}
 .links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .links a{flex:none;text-decoration:none;padding:10px 12px;font-size:14px;color:var(--mute)}
