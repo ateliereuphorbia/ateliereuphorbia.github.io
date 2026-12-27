@@ -20,14 +20,46 @@ const areas=[
   l:'Clay is one of the oldest ways people have made things, and it is still one of the most alive. We shape vessels, bowls and sculptural pieces by hand and finish them with our own glazes.',
   p:[['Vessels','Vases and jars made to hold plants and light.'],['Tableware','Bowls and cups to live with every day.'],['Sculpture','Ceramic objects that exist just to be looked at.']]},
  {id:'gallery',ask:'the gallery',k:'art',t:'Art gallery',s:'Where it all began',st:'Collection',
-  l:'Atelier Euphorbia started as an art project, and the gallery is its heart. Paintings, drawings and mixed works, old craft and new tools side by side.',
-  p:[['Paintings','Works on canvas and panel.'],['Drawings and prints','Studies, sketches and limited prints.'],['Mixed works','Pieces that use code, 3D and light next to paint.']]},
+  l:'Atelier Euphorbia started as an art project, and the gallery is its heart. Sculpture, prints, paintings and mixed works, old craft and new tools side by side.',
+  p:[['Sculpture','Figures and portraits in bronze, steel, clay, plaster, stone and wood.'],['Paintings','Works on canvas and panel.'],['Drawings and prints','Studies, sketches and limited prints.'],['Mixed works','Pieces that use code, 3D and light next to paint.']]},
  {id:'toys',ask:'toys',k:'toy',t:'Children’s toys',s:'Small worlds to play in',st:'In the workshop',
   l:'Toys that invite children to build, imagine and tell their own stories. Castles, knights, creatures and things on wheels, made to be held and played with for a long time.',
   p:[['Building toys','Castles and towns to put together and rearrange.'],['Characters','Knights, animals and figures with their own personality.'],['Play sets','Worlds that connect with our games and stories.']]},
  {id:'video',ask:'video',k:'vid',t:'Video content',s:'Stories for the screen',st:'Ongoing',
   l:'We make films, animations and short videos: stories from the atelier, how things are made, and pieces that are art in their own right.',
   p:[['Short films','Animated and filmed stories.'],['Making-of','How robots, ceramics, games and toys come to life.'],['Music and visuals','Moving images with sound, made in the studio.']]}
+];
+/* gallery: [title, material, text, [[file in images/gallery, width, height, width of the small -s copy, alt text]]] */
+const works=[
+ ["Gold", "Bronze, 24 karat gold", "A technical experiment, and a long thought about the idea of gold. Parts of the bronze are electroplated with 24 karat gold and will never oxidise. Parts are only polished, and will darken with the years. Others were treated with acid and have already begun to erode. Time is one of the materials.",[
+  ["gold-1",934,1400,480,"Polished golden bust seen from the front, with a dark, eroded face"],
+  ["gold-2",934,1400,480,"The golden bust in profile, with traces of patina on the shoulder"]]],
+ ["Dorian", "Bronze, two parts", "Two heads look at each other: a beautiful young face, and its own image broken by cracks. The work is inspired by The Picture of Dorian Gray.",[
+  ["dorian-1",1400,801,720,"Two bronze heads on stands, facing each other"],
+  ["dorian-2",934,1400,480,"The young, unbroken bronze face"],
+  ["dorian-3",934,1400,480,"The second bronze head in profile, its surface cracked"]]],
+ ["Chaos", "Cold-cast bronze, mixed materials", "Bronze cast cold into improvised moulds and mixed with all kinds of materials, real coins among them. Heavy, abstract and highly experimental.",[
+  ["chaos-1",934,1400,480,"Torn bronze bust, split open between the face and the back of the head"]]],
+ ["Ella", "Bronze", "The muse, cast in bronze.",[
+  ["ella-1",934,1400,480,"Dark bronze bust of a young woman, seen from the side"],
+  ["ella-2",934,1400,480,"The same bust from behind, showing the bound hair"]]],
+ ["Ikarus", "Plaster", "A draped figure that looks back to Greek sculpture.",[
+  ["ikarus-1",787,1400,405,"White plaster figure holding a long cloth, against a dark blue wall"],
+  ["ikarus-2",934,1400,480,"The figure with a dark metallic surface, seen from the side"]]],
+ ["Parabolic study", "Steel, horseshoes", "A large, experimental figure built from horseshoes. It stands today in Obererbach, Germany, and has been on the cover of the magazine Atelier.",[
+  ["parabolic-study-1",1050,1400,540,"Upper body of a steel figure with crossed arms, built from many curved pieces"],
+  ["parabolic-study-2",1050,1400,540,"The whole figure standing on a steel base in a glass hall"]]],
+ ["Damen", "Six busts on a chessboard", "Women as chess pieces, three in white and three in black. In German, Dame means both lady and queen.",[
+  ["damen-1",1400,1009,720,"Three white and three black busts of women facing each other on a large chessboard"]]],
+ ["Der Gründer", "Clay", "The founder: a very large head, made as an experimental project.",[
+  ["founder-1",895,1400,460,"Very large clay head of a bearded man"]]],
+ ["The hanging hand", "Clay", "A big hand, reaching down. The sculpture itself no longer exists.",[
+  ["hanging-hand-1",1050,1400,540,"Oversized hand with its fingers pointing down, in a workshop"]]],
+ ["Masks", "Aluminium on wood", "Experimental castings that meet halfway between the sculpture and the shape the metal takes by itself. Each one is unique.",[
+  ["mask-1",1121,1400,577,"Aluminium face with an open, broken surface, mounted on a wooden board"]]],
+ ["Works on paper", "Prints", "Works in various printing techniques, such as aquatint, engraving, woodcut and screen print.",[
+  ["print-1",1235,1274,698,"Print of a man’s back in dark blue layers"],
+  ["print-2",1400,1074,720,"Print of a reclining face in dark blue tones"]]]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fig=(k,label)=>`<svg viewBox="0 0 240 200" ${label?`role="img" aria-label="${esc(label)}"`:'aria-hidden="true"'}><g class="ink">${D[k]}</g></svg>`;
@@ -40,6 +72,8 @@ function draw(svg,step=70,start=0){
  svg.querySelectorAll('.dot').forEach(el=>{el.style.animationDelay=(start+n*step+300)+'ms'});
  svg.classList.remove('anim');void svg.getBoundingClientRect();svg.classList.add('anim');
 }
+const shot=(t,[f,w,h,sw,alt])=>`<a class="shot${w>h*1.35?' wide':''}" href="images/gallery/${f}.jpg" data-t="${esc(t)}"><img src="images/gallery/${f}-s.jpg" srcset="images/gallery/${f}-s.jpg ${sw}w, images/gallery/${f}.jpg ${w}w" sizes="(max-width:820px) 88vw, ${w>h*1.35?700:340}px" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${esc(alt)}"></a>`;
+const photos=()=>`<section class="photos band"><div class="wrap">${works.map(([t,m,x,l])=>`<article class="work"><div class="about"><h2>${esc(t)}</h2><p class="mat">${esc(m)}</p><p>${esc(x)}</p></div><div class="shots">${l.map(p=>shot(t,p)).join('')}</div></article>`).join('')}</div></section>`;
 const $=id=>document.getElementById(id);
 const page=$('page'),home=$('home'),peek=$('peek'),base=document.title;
 $('rows').innerHTML=areas.map(a=>`<li><a href="#${a.id}" data-k="${a.id}">${fig(a.k)}<b>${esc(a.t)}</b><span>${esc(a.s)}</span><u aria-hidden="true">\u2192</u></a></li>`).join('');
@@ -62,14 +96,23 @@ function view(){
   if(was){home.classList.remove('fade');void home.offsetWidth;home.classList.add('fade')}
   const el=id&&id!=='home'&&$(id);if(el)el.scrollIntoView();else scrollTo(0,0);first=false;return}
  const nx=areas[(areas.indexOf(a)+1)%areas.length];
- page.innerHTML=`<section class="phero band"><div class="wrap"><div><a class="crumb" href="#works">\u2190 All works</a><p class="state"><i></i>${esc(a.st)}</p><h1 tabindex="-1">${esc(a.t)}</h1><p class="lede">${esc(a.l)}</p><p class="soon">This room is still being furnished. More will appear here as the work is made.</p><div class="btns"><a class="btn" href="#contact">Ask about ${esc(a.ask)}</a></div></div><div class="fig">${fig(a.k,'Line drawing for '+a.t.toLowerCase())}</div></div></section><section class="pts band"><div class="wrap cols">${a.p.map(([t,d])=>`<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div></section><section class="next band"><div class="wrap"><small>Next</small><a href="#${nx.id}"><h2>${esc(nx.t)}</h2><h2 aria-hidden="true">\u2192</h2></a></div></section>`;
+ page.innerHTML=`<section class="phero band"><div class="wrap"><div><a class="crumb" href="#works">\u2190 All works</a><p class="state"><i></i>${esc(a.st)}</p><h1 tabindex="-1">${esc(a.t)}</h1><p class="lede">${esc(a.l)}</p>${a.id==='gallery'?'':'<p class="soon">This room is still being furnished. More will appear here as the work is made.</p>'}<div class="btns"><a class="btn" href="#contact">Ask about ${esc(a.ask)}</a></div></div><div class="fig">${fig(a.k,'Line drawing for '+a.t.toLowerCase())}</div></div></section>${a.id==='gallery'?photos():''}<section class="pts band"><div class="wrap cols">${a.p.map(([t,d])=>`<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div></section><section class="next band"><div class="wrap"><small>Next</small><a href="#${nx.id}"><h2>${esc(nx.t)}</h2><h2 aria-hidden="true">\u2192</h2></a></div></section>`;
  home.hidden=true;page.hidden=false;document.title=a.t+' | Atelier Euphorbia';
  page.classList.remove('fade');void page.offsetWidth;page.classList.add('fade');
  scrollTo(0,0);draw(page.querySelector('.fig svg'),60,150);
  if(!first)page.querySelector('h1').focus({preventScroll:true});
  first=false;
 }
-addEventListener('hashchange',view);view();
+/* a photograph opens large in a dialog; without it the link opens the picture itself */
+const big=$('big');
+page.addEventListener('click',e=>{
+ const l=e.target.closest('.shot');if(!l||!big.showModal||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ e.preventDefault();
+ const i=big.querySelector('img');i.src=l.href;i.alt=l.querySelector('img').alt;
+ big.querySelector('p').textContent=l.dataset.t;big.showModal();
+});
+big.addEventListener('click',e=>{if(e.target.tagName!=='IMG')big.close()});
+addEventListener('hashchange',()=>{if(big.open)big.close();view()});view();
 if(!home.hidden)draw(document.querySelector('.art svg'),40,150);
 /* the fine-art-to-innovation line draws itself when it scrolls into view */
 const wave=document.querySelector('.wave');
