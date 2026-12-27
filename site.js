@@ -20,14 +20,76 @@ const areas=[
   l:'Clay is one of the oldest ways people have made things, and it is still one of the most alive. We shape vessels, bowls and sculptural pieces by hand and finish them with our own glazes.',
   p:[['Vessels','Vases and jars made to hold plants and light.'],['Tableware','Bowls and cups to live with every day.'],['Sculpture','Ceramic objects that exist just to be looked at.']]},
  {id:'gallery',ask:'the gallery',k:'art',t:'Art gallery',s:'Where it all began',st:'Collection',
-  l:'Atelier Euphorbia started as an art project, and the gallery is its heart. Paintings, drawings and mixed works, old craft and new tools side by side.',
-  p:[['Paintings','Works on canvas and panel.'],['Drawings and prints','Studies, sketches and limited prints.'],['Mixed works','Pieces that use code, 3D and light next to paint.']]},
+  l:'Atelier Euphorbia started as an art project, and the gallery is its heart. Sculpture, prints, paintings and mixed works, old craft and new tools side by side.',
+  p:[['Sculpture','Figures and portraits in bronze, steel, clay, plaster, stone and wood.'],['Paintings','Works on canvas and panel.'],['Drawings and prints','Studies, sketches and limited prints.'],['Mixed works','Pieces that use code, 3D and light next to paint.']]},
  {id:'toys',ask:'toys',k:'toy',t:'Children’s toys',s:'Small worlds to play in',st:'In the workshop',
   l:'Toys that invite children to build, imagine and tell their own stories. Castles, knights, creatures and things on wheels, made to be held and played with for a long time.',
   p:[['Building toys','Castles and towns to put together and rearrange.'],['Characters','Knights, animals and figures with their own personality.'],['Play sets','Worlds that connect with our games and stories.']]},
  {id:'video',ask:'video',k:'vid',t:'Video content',s:'Stories for the screen',st:'Ongoing',
   l:'We make films, animations and short videos: stories from the atelier, how things are made, and pieces that are art in their own right.',
   p:[['Short films','Animated and filmed stories.'],['Making-of','How robots, ceramics, games and toys come to life.'],['Music and visuals','Moving images with sound, made in the studio.']]}
+];
+/* gallery photographs: [heading,[[file in images/gallery, width, height, width of the small -s copy, caption, alt text]]] */
+const works=[
+ ["Bronze",[
+  ["ella-1",1001,1500,507,"Ella","Dark bronze bust of a young woman with bound hair, seen from the side"],
+  ["ella-2",1062,1330,607,"Ella","Dark bronze bust of a young woman with bound hair, from the front"],
+  ["ella-3",1001,1500,507,"Ella","Dark bronze bust of a young woman with bound hair, from behind"],
+  ["ella-4",1500,1125,760,"Ella","Dark bronze bust of a young woman with bound hair, close up"],
+  ["dorian-1",1001,1500,507,"Dorian","Bronze head of a man, facing forward"],
+  ["dorian-2",1001,1500,507,"Dorian","Bronze head of a man, close up from below"],
+  ["dorian-3",1001,1500,507,"Dorian","Bronze head of a man, with a cracked surface, in profile"],
+  ["dorian-4",1001,1500,507,"Dorian","Bronze head of a man, with a cracked surface, facing forward"],
+  ["chaos-1",1500,1001,760,"Chaos","Rough, torn bronze bust, on a stand"],
+  ["chaos-2",1001,1500,507,"Chaos","Rough, torn bronze bust, close up"],
+  ["gold-1",1500,1001,760,"Gold","Polished golden bronze bust, in profile, facing left"],
+  ["gold-2",1500,1001,760,"Gold","Polished golden bronze bust, in profile, facing right"],
+  ["gold-3",1001,1500,507,"Gold","Polished golden bronze bust, from the front"],
+  ["gold-4",1500,1001,760,"Gold","Polished golden bronze bust, against a white wall"],
+  ["bronze-process-1",1178,1461,613,"Bronze casting","Glowing crucible in the furnace"],
+  ["bronze-process-2",1500,844,760,"Bronze casting","Metal glowing orange inside the furnace"],
+  ["bronze-process-3",1500,844,760,"Bronze casting","Open casting mould of a bust"]]],
+ ["Ikarus",[
+  ["ikarus-1",1195,1500,606,"Ikarus","Clay study of the head and shoulders with the muscles exposed"],
+  ["ikarus-2",844,1500,427,"Ikarus","Clay figure wrapped in a cloth"],
+  ["ikarus-3",844,1500,427,"Ikarus","White cast of the draped figure against a dark blue wall"],
+  ["ikarus-4",1024,1286,605,"Ikarus","White cast of the figure looking over its shoulder"],
+  ["ikarus-5",1000,1500,507,"Ikarus","Finished dark figure standing on a rough base"],
+  ["ikarus-6",1000,1500,507,"Ikarus","Finished figure in a metallic grey tone, seen from the side"]]],
+ ["Steel",[
+  ["parabolic-study-1",1125,1500,570,"Parabolic study","Life-size standing figure with crossed arms, built from strips of steel, close up"],
+  ["parabolic-study-2",1125,1500,570,"Parabolic study","Life-size standing figure with crossed arms, built from strips of steel, in a glass-walled hall"],
+  ["parabolic-study-3",1125,1500,570,"Parabolic study","Life-size standing figure with crossed arms, built from strips of steel, in profile"],
+  ["don-quixote-1",1198,1500,607,"Don Quixote","Steel figure in armour, standing with a lance"],
+  ["don-quixote-2",844,1500,427,"Don Quixote","Steel figure in armour, close up of the helmet and shoulders"],
+  ["don-quixote-3",844,1500,427,"Don Quixote","Steel figure in armour, seen from behind"],
+  ["steel-small-1",898,980,696,"Small work in steel","Arched form covered in dense black steel spikes"],
+  ["steel-small-2",1392,1392,760,"Small work in steel","Outline of a violin drawn in steel wire"],
+  ["steel-small-3",1130,1409,610,"Small work in steel","Rough face-like form hanging from a branch"]]],
+ ["Clay and plaster",[
+  ["hanging-hand-1",1125,1500,570,"The hanging hand","Oversized hand hanging with the fingers down, in the workshop"],
+  ["hanging-hand-2",600,748,600,"The hanging hand","Oversized hand hanging with the fingers down, close up"],
+  ["founder-1",844,1500,427,"The founder","Monumental clay head of a bearded man, from the front"],
+  ["founder-2",844,1500,427,"The founder","Monumental clay head of a bearded man, in profile"],
+  ["ella-clay-1",1203,1500,610,"Ella, in clay","Clay model of the bust, in profile"],
+  ["ella-clay-2",844,1500,427,"Ella, in clay","Clay model of the bust, from the front"],
+  ["nude-model-1",1202,1500,609,"Nude model","Standing female figure in clay with one hand on the hip"],
+  ["plaster-bust-1",1190,1483,610,"Portrait in plaster","White plaster bust of a person with short hair and a high collar"]]],
+ ["Aluminium, stone and wood",[
+  ["aluminium-1",1201,1500,609,"Aluminium casting","Cast aluminium face on a wooden board, with an open, broken surface"],
+  ["aluminium-2",1500,1067,760,"Aluminium casting","Cast aluminium face on a wooden board, with a fine-grained surface"],
+  ["stone-1",1199,1500,607,"Stone","Face in profile emerging from a dark stone"],
+  ["wood-1",1200,1500,608,"Wood","Detail of a carved wreath of leaves on a wooden board"],
+  ["wood-2",844,1500,427,"Wood","Carved wooden board framed by leaves"],
+  ["wood-3",1125,1500,570,"Wood","Pale wooden figure seen from behind"]]],
+ ["Prints",[
+  ["print-1",1235,1274,737,"Print","Back of a man in dark blue layers"],
+  ["print-2",1500,1151,760,"Print","Reclining face in dark blue tones"],
+  ["print-3",1167,1500,591,"Print","Boxer in black on pale paper"],
+  ["print-4",1500,844,760,"Print","Boxer in yellow on a blue ground"],
+  ["print-5",743,990,570,"Print","Framed print of a figure in dark and golden tones"],
+  ["print-6",794,780,760,"Print","Framed print of a reddish-brown body form"],
+  ["print-7",794,810,745,"Print","Framed print of a reddish-brown twisted form"]]]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fig=(k,label)=>`<svg viewBox="0 0 240 200" ${label?`role="img" aria-label="${esc(label)}"`:'aria-hidden="true"'}><g class="ink">${D[k]}</g></svg>`;
@@ -40,6 +102,8 @@ function draw(svg,step=70,start=0){
  svg.querySelectorAll('.dot').forEach(el=>{el.style.animationDelay=(start+n*step+300)+'ms'});
  svg.classList.remove('anim');void svg.getBoundingClientRect();svg.classList.add('anim');
 }
+const shot=([f,w,h,sw,cap,alt])=>`<a class="shot" href="images/gallery/${f}.jpg"><img src="images/gallery/${f}-s.jpg" srcset="images/gallery/${f}-s.jpg ${sw}w, images/gallery/${f}.jpg ${w}w" sizes="(max-width:560px) 45vw, (max-width:900px) 30vw, 280px" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${esc(alt)}"><span>${esc(cap)}</span></a>`;
+const photos=()=>`<section class="photos band"><div class="wrap">${works.map(([t,l])=>`<h2>${esc(t)}</h2><div class="shots">${l.map(shot).join('')}</div>`).join('')}</div></section>`;
 const $=id=>document.getElementById(id);
 const page=$('page'),home=$('home'),peek=$('peek'),base=document.title;
 $('rows').innerHTML=areas.map(a=>`<li><a href="#${a.id}" data-k="${a.id}">${fig(a.k)}<b>${esc(a.t)}</b><span>${esc(a.s)}</span><u aria-hidden="true">\u2192</u></a></li>`).join('');
@@ -62,14 +126,23 @@ function view(){
   if(was){home.classList.remove('fade');void home.offsetWidth;home.classList.add('fade')}
   const el=id&&id!=='home'&&$(id);if(el)el.scrollIntoView();else scrollTo(0,0);first=false;return}
  const nx=areas[(areas.indexOf(a)+1)%areas.length];
- page.innerHTML=`<section class="phero band"><div class="wrap"><div><a class="crumb" href="#works">\u2190 All works</a><p class="state"><i></i>${esc(a.st)}</p><h1 tabindex="-1">${esc(a.t)}</h1><p class="lede">${esc(a.l)}</p><p class="soon">This room is still being furnished. More will appear here as the work is made.</p><div class="btns"><a class="btn" href="#contact">Ask about ${esc(a.ask)}</a></div></div><div class="fig">${fig(a.k,'Line drawing for '+a.t.toLowerCase())}</div></div></section><section class="pts band"><div class="wrap cols">${a.p.map(([t,d])=>`<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div></section><section class="next band"><div class="wrap"><small>Next</small><a href="#${nx.id}"><h2>${esc(nx.t)}</h2><h2 aria-hidden="true">\u2192</h2></a></div></section>`;
+ page.innerHTML=`<section class="phero band"><div class="wrap"><div><a class="crumb" href="#works">\u2190 All works</a><p class="state"><i></i>${esc(a.st)}</p><h1 tabindex="-1">${esc(a.t)}</h1><p class="lede">${esc(a.l)}</p>${a.id==='gallery'?'':'<p class="soon">This room is still being furnished. More will appear here as the work is made.</p>'}<div class="btns"><a class="btn" href="#contact">Ask about ${esc(a.ask)}</a></div></div><div class="fig">${fig(a.k,'Line drawing for '+a.t.toLowerCase())}</div></div></section>${a.id==='gallery'?photos():''}<section class="pts band"><div class="wrap cols">${a.p.map(([t,d])=>`<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div></section><section class="next band"><div class="wrap"><small>Next</small><a href="#${nx.id}"><h2>${esc(nx.t)}</h2><h2 aria-hidden="true">\u2192</h2></a></div></section>`;
  home.hidden=true;page.hidden=false;document.title=a.t+' | Atelier Euphorbia';
  page.classList.remove('fade');void page.offsetWidth;page.classList.add('fade');
  scrollTo(0,0);draw(page.querySelector('.fig svg'),60,150);
  if(!first)page.querySelector('h1').focus({preventScroll:true});
  first=false;
 }
-addEventListener('hashchange',view);view();
+/* a photograph opens large in a dialog; without it the link opens the picture itself */
+const big=$('big');
+page.addEventListener('click',e=>{
+ const l=e.target.closest('.shot');if(!l||!big.showModal||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ e.preventDefault();
+ const i=big.querySelector('img');i.src=l.href;i.alt=l.querySelector('img').alt;
+ big.querySelector('p').textContent=l.querySelector('span').textContent;big.showModal();
+});
+big.addEventListener('click',e=>{if(e.target.tagName!=='IMG')big.close()});
+addEventListener('hashchange',()=>{if(big.open)big.close();view()});view();
 if(!home.hidden)draw(document.querySelector('.art svg'),40,150);
 /* the fine-art-to-innovation line draws itself when it scrolls into view */
 const wave=document.querySelector('.wave');
