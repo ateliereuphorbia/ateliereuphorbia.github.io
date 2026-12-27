@@ -35,7 +35,6 @@ const works=[
   ["gold-1",934,1400,480,"Polished golden bust seen from the front, with a dark, eroded face"],
   ["gold-2",934,1400,480,"The golden bust in profile, with traces of patina on the shoulder"]]],
  ["Dorian", "Bronze, two parts", "Two heads look at each other: a beautiful young face, and its own image broken by cracks. The work is inspired by The Picture of Dorian Gray.",[
-  ["dorian-1",1400,801,720,"Two bronze heads on stands, facing each other"],
   ["dorian-2",934,1400,480,"The young, unbroken bronze face"],
   ["dorian-3",934,1400,480,"The second bronze head in profile, its surface cracked"]]],
  ["Chaos", "Cold-cast bronze, mixed materials", "Bronze cast cold into improvised moulds and mixed with all kinds of materials, real coins among them. Heavy, abstract and highly experimental.",[
